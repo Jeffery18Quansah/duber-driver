@@ -1,0 +1,17 @@
+# Local environment and credentials
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Common generated files across Duber projects
+**/node_modules/
+**/dist/
+**/coverage/
+**/.DS_Store
+**/*.log
+
+# Common server build outputs
+**/bin/
+**/obj/
+**/target/
