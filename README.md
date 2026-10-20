@@ -1,49 +1,27 @@
 # Duber workspace
 
-This repository is the workspace root for the Duber projects. The Flutter
-driver app lives in the `duber_client` Git submodule; future projects such as
-`duber_server` can be added as regular directories and tracked by this root
-repository.
+This is the Git root for the Duber monorepo. The Flutter driver app is a
+regular directory at `duber_client`; future projects such as `duber_server`
+can be added alongside it and tracked directly by this repository.
 
 ## Clone the workspace
 
 ```powershell
-git clone --recurse-submodules <Duber-workspace-repository-url>
-```
-
-If the workspace was cloned without submodules:
-
-```powershell
-git submodule update --init --recursive
+git clone https://github.com/Jeffery18Quansah/duber-driver.git Duber
 ```
 
 ## Track changes
 
-From this directory, add and commit new sibling projects normally:
+Run Git commands from this directory so changes to every Duber project are
+tracked in the same repository:
 
 ```powershell
-git add duber_server
 git status
-git commit -m "Add Duber server"
-```
-
-The driver app retains its own Git history and remote. Make and commit driver
-app changes inside `duber_client`; then return here and commit the updated
-submodule pointer if the workspace should reference that client revision:
-
-```powershell
-Set-Location duber_client
+git add duber_client duber_server
 git status
-git add .
-git commit -m "Describe driver app change"
-Set-Location ..
-git add duber_client
-git commit -m "Update driver app reference"
+git commit -m "Describe Duber changes"
+git push
 ```
 
-The workspace repository currently has no remote configured. After creating a
-remote for the Duber workspace, connect it from this directory with:
-
-```powershell
-git remote add origin <Duber-workspace-repository-url>
-```
+Do not run `git init` inside project directories. Use the root repository to
+commit client, server, and other shared workspace changes together.
