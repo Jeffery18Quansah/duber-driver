@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:duber_client/core/constants/app_colors.dart';
+import 'package:duber_client/core/theme/app_text_styles.dart';
+import 'package:duber_client/core/theme/duber_radii.dart';
+import 'package:duber_client/core/theme/duber_shadows.dart';
 import 'package:flutter/material.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
@@ -155,23 +158,33 @@ class _DuberMapViewState extends State<DuberMapView> {
   String get _markerGeoJson => jsonEncode({
         'type': 'FeatureCollection',
         'features': [
+          // Driver GPS accuracy aura
           _markerFeature(
-            widget.pickupLng,
-            widget.pickupLat,
-            _colorValue(AppColors.marigoldYellow),
-            10,
+            widget.driverLng,
+            widget.driverLat,
+            _colorValue(AppColors.limeGreen.withValues(alpha: 0.35)),
+            24,
           ),
-          _markerFeature(
-            widget.destinationLng,
-            widget.destinationLat,
-            _colorValue(AppColors.mintGreen),
-            10,
-          ),
+          // Driver vehicle center
           _markerFeature(
             widget.driverLng,
             widget.driverLat,
             _colorValue(AppColors.ink),
-            9,
+            10,
+          ),
+          // Pickup landmark marker (Marigold Yellow)
+          _markerFeature(
+            widget.pickupLng,
+            widget.pickupLat,
+            _colorValue(AppColors.marigoldYellow),
+            12,
+          ),
+          // Destination marker (Mint Green)
+          _markerFeature(
+            widget.destinationLng,
+            widget.destinationLat,
+            _colorValue(AppColors.mintGreen),
+            12,
           ),
         ],
       });
@@ -241,6 +254,109 @@ class _DuberMapViewState extends State<DuberMapView> {
           onMapCreated: _onMapCreated,
           onStyleLoadedListener: _onStyleLoaded,
         ),
+
+        // ─── Floating Route Info Chip (When route active) ─────────────────
+        if (widget.showRoute)
+          Positioned(
+            top: 76,
+            left: 16,
+            right: 16,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppColors.white.withValues(alpha: 0.94),
+                    borderRadius: DuberRadii.borderPill,
+                    border: Border.all(
+                      color: AppColors.warmGrey300.withValues(alpha: 0.8),
+                      width: 1,
+                    ),
+                    boxShadow: DuberShadows.elevation2,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: widget.isInTrip
+                              ? AppColors.mintGreen
+                              : AppColors.marigoldYellow,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          widget.isInTrip
+                              ? 'Destination: ${widget.destinationName}'
+                              : 'Pickup: ${widget.pickupName}',
+                          style: AppTextStyles.caption.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.ink,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 2),
+                        decoration: const BoxDecoration(
+                          color: AppColors.blueTint,
+                          borderRadius: DuberRadii.borderPill,
+                        ),
+                        child: Text(
+                          '7 min • 2.4 km',
+                          style: AppTextStyles.micro.copyWith(
+                            color: AppColors.duberBlue,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+        // ─── Floating Map Legend Chip ─────────────────────────────────────
+        Positioned(
+          left: 16,
+          bottom: widget.showRoute ? 180 : 120,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.white.withValues(alpha: 0.92),
+              borderRadius: DuberRadii.borderPill,
+              border: Border.all(
+                color: AppColors.warmGrey300.withValues(alpha: 0.8),
+                width: 1,
+              ),
+              boxShadow: DuberShadows.elevation1,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const _LegendDot(color: AppColors.ink, label: 'Driver GPS'),
+                const SizedBox(width: 8),
+                const _LegendDot(
+                    color: AppColors.marigoldYellow, label: 'Pickup'),
+                const SizedBox(width: 8),
+                const _LegendDot(
+                    color: AppColors.mintGreen, label: 'Drop-off'),
+              ],
+            ),
+          ),
+        ),
+
+        // ─── Floating Map Action Controls ─────────────────────────────────
         Positioned(
           right: 18,
           top: 130,
@@ -382,4 +498,34 @@ Map<String, dynamic> _markerFeature(
       'radius': radius,
     },
   };
+}
+
+class _LegendDot extends StatelessWidget {
+  const _LegendDot({required this.color, required this.label});
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: AppTextStyles.micro.copyWith(
+            fontSize: 10,
+            color: AppColors.ink,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
 }

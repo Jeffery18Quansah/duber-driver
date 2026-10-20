@@ -28,6 +28,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       fontFamily: AppTextStyles.fontFamily,
+      fontFamilyFallback: const ['Outfit', 'sans-serif'],
       scaffoldBackgroundColor: AppColors.ivory,
       colorScheme: colorScheme,
       dividerColor: AppColors.warmGrey300,

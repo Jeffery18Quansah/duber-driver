@@ -49,7 +49,7 @@ class DuberSecretCodeCard extends StatelessWidget {
                   isConfirmed
                       ? Icons.check_circle_rounded
                       : Icons.record_voice_over_rounded,
-                  color: isConfirmed ? AppColors.white : AppColors.ink,
+                  color: AppColors.white,
                   size: 22,
                 ),
               ),

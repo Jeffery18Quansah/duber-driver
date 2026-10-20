@@ -1,5 +1,8 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:duber_client/core/constants/app_colors.dart';
 import 'package:duber_client/core/constants/app_assets.dart';
+import 'package:duber_client/core/theme/duber_radii.dart';
 import 'package:duber_client/core/theme/duber_shadows.dart';
 import 'package:duber_client/features/dispatch/presentation/incoming_offer_sheet.dart';
 import 'package:duber_client/features/home/state/driver_status_provider.dart';
@@ -82,16 +85,16 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
             ),
           ),
 
-          // ─── 2. Top Navbar Area ──────────────────────────────────────────
-          // Top Left: App Logo (big & visible)
-          // Top Right: Online Status Pill (design system pill style, NOT lime)
+          // ─── 2. Floating Top Controls (No white navbar bar) ──────────────
+          // Top Left: Floating glassmorphic Duber logo badge
+          // Top Right: Floating online/offline status pill
           Positioned(
             top: 0,
             left: 0,
             right: 0,
             child: SafeArea(
               bottom: false,
-              child: _TopNavbar(
+              child: _FloatingTopControls(
                 isOnline: isOnline,
                 isDispatchConnected: tripState.isDispatchConnected,
               ),
@@ -103,7 +106,7 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
             Positioned(
               left: 16,
               right: 16,
-              bottom: 120,
+              bottom: 24,
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: ConstrainedBox(
@@ -121,7 +124,7 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
             Positioned(
               left: 16,
               right: 16,
-              bottom: 120,
+              bottom: 24,
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: ConstrainedBox(
@@ -136,21 +139,23 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
               ),
             ),
 
-          // ─── 4. Availability CTA ───────────────────────────────────────
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: SafeArea(
-              top: false,
-              child: _AvailabilityCta(
-                isOnline: isOnline,
-                isSubmitting: tripState.isSubmitting,
-                onToggleAvailability: () =>
-                    ref.read(activeTripProvider.notifier).toggleAvailability(),
+          // ─── 4. Availability CTA (Only in idle states) ──────────────────
+          if (tripState.status == DriverTripState.offline ||
+              tripState.status == DriverTripState.onlineIdle)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: SafeArea(
+                top: false,
+                child: _AvailabilityCta(
+                  isOnline: isOnline,
+                  isSubmitting: tripState.isSubmitting,
+                  onToggleAvailability: () =>
+                      ref.read(activeTripProvider.notifier).toggleAvailability(),
+                ),
               ),
             ),
-          ),
 
           // ─── 5. Incoming Offer Sheet Overlay ────────────────────────────
           if (tripState.status == DriverTripState.offerReceived &&
@@ -173,10 +178,10 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// TOP NAVBAR: Logo (Left) & Status Pill (Right)
+// FLOATING TOP CONTROLS: Floating Logo Badge (Left) & Status Pill (Right)
 // ─────────────────────────────────────────────────────────────────────────────
-class _TopNavbar extends StatelessWidget {
-  const _TopNavbar({
+class _FloatingTopControls extends StatelessWidget {
+  const _FloatingTopControls({
     required this.isOnline,
     required this.isDispatchConnected,
   });
@@ -189,30 +194,54 @@ class _TopNavbar extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact = constraints.maxWidth < 360;
-        return Container(
-          padding: const EdgeInsets.fromLTRB(12, 8, 16, 10),
-          decoration: const BoxDecoration(
-            color: AppColors.white,
-            boxShadow: DuberShadows.elevation1,
-          ),
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(width: compact ? 0 : 48),
-              const Spacer(),
-              Image.asset(
-                AppAssets.duberLogo,
-                width: compact ? 112 : null,
-                height: compact ? 44 : 58,
-                fit: BoxFit.contain,
-                semanticLabel: 'Duber logo',
+              // ─── Floating Duber Branded Logo Badge ─────────────────────
+              ClipRRect(
+                borderRadius: DuberRadii.borderPill,
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.white.withValues(alpha: 0.92),
+                      borderRadius: DuberRadii.borderPill,
+                      border: Border.all(
+                        color: AppColors.warmGrey300.withValues(alpha: 0.8),
+                        width: 1,
+                      ),
+                      boxShadow: DuberShadows.elevation2,
+                    ),
+                    child: Image.asset(
+                      AppAssets.duberLogo,
+                      width: compact ? 86 : 104,
+                      height: compact ? 30 : 36,
+                      fit: BoxFit.contain,
+                      semanticLabel: 'Duber logo',
+                    ),
+                  ),
+                ),
               ),
-              const Spacer(),
-              if (!isOnline)
-                const DuberStatusChip.offline()
-              else if (!isDispatchConnected)
-                const DuberStatusChip.offline(label: 'Reconnecting')
-              else
-                const DuberStatusChip.online(),
+
+              // ─── Floating Online / Offline Status Pill ────────────────
+              Container(
+                decoration: const BoxDecoration(
+                  boxShadow: DuberShadows.elevation2,
+                  borderRadius: DuberRadii.borderPill,
+                ),
+                child: !isOnline
+                    ? const DuberStatusChip.offline()
+                    : !isDispatchConnected
+                        ? const DuberStatusChip.offline(label: 'Reconnecting')
+                        : const DuberStatusChip.online(),
+              ),
             ],
           ),
         );

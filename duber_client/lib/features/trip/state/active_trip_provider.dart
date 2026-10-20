@@ -418,6 +418,49 @@ class ActiveTripNotifier extends StateNotifier<ActiveTripState> {
     );
   }
 
+  /// Sets mock state directly for UI testing and visual inspection of drawer sheets.
+  void debugSetState(
+    DriverTripState status, {
+    TripOffer? mockOffer,
+    bool hasArrived = false,
+    bool isCodeVerified = false,
+  }) {
+    final offer = mockOffer ??
+        const TripOffer(
+          tripId: 'mock-trip-101',
+          riderName: 'Amina Mensah',
+          pickupName: 'Accra Mall, Gate 3 (By Pharmacy)',
+          pickupLat: 5.622,
+          pickupLng: -0.174,
+          destinationName: 'Kotoka International Airport, Terminal 3',
+          destLat: 5.605,
+          destLng: -0.166,
+          distance: '3.4 km',
+          durationMinutes: 9,
+          fare: 38.00,
+          paymentMethod: 'MoMo (Pre-authorized)',
+          accessibilityBadge: 'PASSENGER IS BLIND / VISUALLY IMPAIRED',
+          landmarkNotes:
+              'Passenger is standing under the yellow pharmacy awning wearing dark glasses with white cane.',
+          secretCodeWord: 'BLUE MANGO',
+          countdownSeconds: 20,
+        );
+
+    _soundService.stopOfferAlert();
+    state = state.copyWith(
+      status: status,
+      currentOffer: offer,
+      hasArrived: hasArrived,
+      isCodeVerified: isCodeVerified,
+      countdownSeconds: offer.countdownSeconds,
+      cancelReason: status == DriverTripState.tripCanceled
+          ? 'Rider changed travel plans.'
+          : null,
+      clearErrorMessage: true,
+      isDispatchConnected: true,
+    );
+  }
+
   /// Reset back to Online Idle
   void resetToIdle() {
     state = state.copyWith(
