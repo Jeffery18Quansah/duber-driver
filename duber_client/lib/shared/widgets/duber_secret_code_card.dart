@@ -24,11 +24,13 @@ class DuberSecretCodeCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isConfirmed ? AppColors.mintTint : AppColors.lavenderTint,
+        color: isConfirmed ? AppColors.mintTint : AppColors.blueTint,
         borderRadius: DuberRadii.borderCard,
         border: Border.all(
-          color: isConfirmed ? AppColors.mintGreen : AppColors.warmGrey300,
-          width: 1.5,
+          color: isConfirmed
+              ? AppColors.mintGreen
+              : AppColors.duberBlue.withValues(alpha: 0.3),
+          width: 1,
         ),
       ),
       child: Column(
@@ -42,15 +44,15 @@ class DuberSecretCodeCard extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: isConfirmed ? AppColors.mintGreen : AppColors.ink,
-                  borderRadius: DuberRadii.borderMd,
+                  color: isConfirmed ? AppColors.mintGreen : AppColors.duberBlue,
+                  shape: BoxShape.circle,
                 ),
                 child: Icon(
                   isConfirmed
                       ? Icons.check_circle_rounded
                       : Icons.record_voice_over_rounded,
                   color: AppColors.white,
-                  size: 22,
+                  size: 20,
                 ),
               ),
               const SizedBox(width: 12),
@@ -119,9 +121,9 @@ class DuberSecretCodeCard extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: onConfirmCode,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.ink,
+                backgroundColor: AppColors.duberBlue,
                 foregroundColor: AppColors.white,
-                elevation: 0,
+                elevation: 1,
                 minimumSize: const Size(double.infinity, 44),
                 shape: const StadiumBorder(),
               ),

@@ -73,11 +73,12 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.limeGreen,
-          foregroundColor: AppColors.ink,
-          elevation: 0,
+          backgroundColor: AppColors.duberBlue,
+          foregroundColor: AppColors.white,
+          elevation: 1,
+          shadowColor: const Color(0x33000000),
           minimumSize: const Size(double.infinity, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
           shape: const StadiumBorder(),
           textStyle: AppTextStyles.button,
         ),
@@ -85,9 +86,9 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.ink,
-          side: const BorderSide(color: AppColors.ink, width: 1.5),
+          side: const BorderSide(color: AppColors.warmGrey300, width: 1),
           minimumSize: const Size(double.infinity, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
           shape: const StadiumBorder(),
           textStyle: AppTextStyles.button,
         ),

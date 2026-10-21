@@ -1,50 +1,61 @@
 import 'package:flutter/material.dart';
 
-/// Centralized Duber brand and semantic color tokens.
-///
-/// Reference: AGENTS.md and Duber Driver App Design System v1.0.
-/// All hex values must strictly adhere to the authoritative specification.
+/// Centralized Duber brand and semantic color tokens aligned with Google Maps UI theme.
 class AppColors {
   AppColors._();
 
-  // --- Official Duber Brand Palette ---
-  /// Duber Blue (#007BFF): Brand identity, links, selected states, accents
-  static const Color duberBlue = Color(0xFF007BFF);
+  // --- Google Maps / Material 3 Palette ---
+  /// Google Blue (#1A73E8): Signature Google Maps navigation blue, brand accent, links
+  static const Color duberBlue = Color(0xFF1A73E8);
+  static const Color googleBlue = Color(0xFF1A73E8);
 
-  /// Lime Green (#A3E635): Primary actions, online availability, Go/Online, positive actions
-  static const Color limeGreen = Color(0xFFA3E635);
+  /// Google Green (#1E8E3E): Online availability, active journey progress, positive actions
+  static const Color limeGreen = Color(0xFF1E8E3E);
+  static const Color googleGreen = Color(0xFF1E8E3E);
 
-  /// Marigold Yellow (#FFC82C): Accessibility alerts, urgent attention, important notices
-  static const Color marigoldYellow = Color(0xFFFFC82C);
+  /// Google Amber / Yellow (#F9AB00): Accessibility alerts, important notices
+  static const Color marigoldYellow = Color(0xFFF9AB00);
+  static const Color googleYellow = Color(0xFFF9AB00);
 
-  /// Coral Red (#FF6B6B): Errors, stop, danger, cancellations, critical states
-  static const Color coralRed = Color(0xFFFF6B6B);
+  /// Google Red (#D93025): Errors, cancellations, decline, destination pin
+  static const Color coralRed = Color(0xFFD93025);
+  static const Color googleRed = Color(0xFFD93025);
 
-  /// Mint Green (#10B981): Success, verified, completed, positive completion states
-  static const Color mintGreen = Color(0xFF10B981);
+  /// Google Forest Mint (#137333): Verified completion, success states
+  static const Color mintGreen = Color(0xFF137333);
+  static const Color googleDarkGreen = Color(0xFF137333);
 
-  /// Lavender / Periwinkle (#A78BFA): Verification, secret-code card, supporting highlights
-  static const Color lavender = Color(0xFFA78BFA);
+  /// Google Teal (#007A87): Navigation FAB accent from Google Maps
+  static const Color googleTeal = Color(0xFF007A87);
 
-  /// Ink / Near Black (#0F172A): Primary text, dark surfaces, icons, headings
-  static const Color ink = Color(0xFF0F172A);
+  /// Google Periwinkle (#8AB4F8): Supporting highlights
+  static const Color lavender = Color(0xFF8AB4F8);
 
-  /// Warm Grey 700 (#6B7280): Secondary text, labels, supporting descriptions
-  static const Color warmGrey700 = Color(0xFF6B7280);
+  /// Google Grey 900 (#202124): High-legibility primary text, icons
+  static const Color ink = Color(0xFF202124);
+  static const Color googleGrey900 = Color(0xFF202124);
 
-  /// Warm Grey 300 (#D1D5DB): Dividers, borders, disabled elements, subtle backgrounds
-  static const Color warmGrey300 = Color(0xFFD1D5DB);
+  /// Google Grey 700 (#5F6368): Secondary text, labels, subtle icon fills
+  static const Color warmGrey700 = Color(0xFF5F6368);
+  static const Color googleGrey700 = Color(0xFF5F6368);
 
-  /// Ivory / Off White (#FAF9F6): Warm app background and neutral surfaces
-  static const Color ivory = Color(0xFFFAF9F6);
+  /// Google Grey 300 (#DADCE0): Standard Google 1px outlines, dividers, chip borders
+  static const Color warmGrey300 = Color(0xFFDADCE0);
+  static const Color googleGrey300 = Color(0xFFDADCE0);
 
-  /// Pure White (#FFFFFF): Elevated cards, sheets, text on dark/brand fills
+  /// Google Grey 100 (#F1F3F4): Neutral tonal surface, search/pill background
+  static const Color googleGrey100 = Color(0xFFF1F3F4);
+
+  /// Google Off-White Canvas (#F8F9FA)
+  static const Color ivory = Color(0xFFF8F9FA);
+
+  /// Pure White (#FFFFFF): Surface cards, bottom sheets, FAB backgrounds
   static const Color white = Color(0xFFFFFFFF);
 
-  // --- Semantic Aliases & Backward Compatibility ---
-  static const Color primary = duberBlue;
-  static const Color secondary = limeGreen;
-  static const Color accent = duberBlue;
+  // --- Semantic Aliases ---
+  static const Color primary = googleBlue;
+  static const Color secondary = googleGreen;
+  static const Color accent = googleBlue;
   static const Color background = ivory;
   static const Color surface = white;
   static const Color textPrimary = ink;
@@ -56,7 +67,7 @@ class AppColors {
   static const Color warning = marigoldYellow;
   static const Color verification = lavender;
 
-  // Convenient legacy aliases
+  // Legacy aliases
   static const Color lime = limeGreen;
   static const Color yellow = marigoldYellow;
   static const Color coral = coralRed;
@@ -66,12 +77,12 @@ class AppColors {
   static const Color sky = duberBlue;
   static const Color black = ink;
 
-  // Quiet surfaces keep the interface ordered; semantic colors remain reserved
-  // for actions, alerts, verification, and completion states.
-  static const Color limeTint = Color(0xFFF3F4F6);
-  static const Color yellowTint = Color(0xFFFFFBEB);
-  static const Color coralTint = Color(0xFFFEF7F7);
-  static const Color mintTint = Color(0xFFF2FBF7);
-  static const Color lavenderTint = Color(0xFFF5F6F8);
-  static const Color blueTint = Color(0xFFF4F6F8);
+  // Google Maps tonal container tints (soft, uncluttered background fills)
+  static const Color limeTint = Color(0xFFE6F4EA);     // Google green tint
+  static const Color greenTint = Color(0xFFE6F4EA);
+  static const Color yellowTint = Color(0xFFFEF7E0);   // Google amber tint
+  static const Color coralTint = Color(0xFFFCE8E6);    // Google red tint
+  static const Color mintTint = Color(0xFFE6F4EA);
+  static const Color lavenderTint = Color(0xFFF1F3F4);
+  static const Color blueTint = Color(0xFFE8F0FE);     // Google blue tint
 }

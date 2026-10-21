@@ -101,29 +101,40 @@ class DuberButton extends StatelessWidget {
     switch (variant) {
       case DuberButtonVariant.primary:
         backgroundColor =
-            isEnabled ? AppColors.limeGreen : AppColors.warmGrey300;
-        foregroundColor = isEnabled ? AppColors.ink : AppColors.warmGrey700;
+            isEnabled ? AppColors.duberBlue : AppColors.googleGrey100;
+        foregroundColor = isEnabled ? AppColors.white : AppColors.warmGrey700;
         break;
       case DuberButtonVariant.secondary:
-        backgroundColor = isEnabled ? AppColors.ink : AppColors.warmGrey300;
-        foregroundColor = isEnabled ? AppColors.white : AppColors.warmGrey700;
+        backgroundColor =
+            isEnabled ? AppColors.googleGrey100 : AppColors.white;
+        foregroundColor = isEnabled ? AppColors.ink : AppColors.warmGrey700;
+        borderSide = const BorderSide(
+          color: AppColors.warmGrey300,
+          width: 1.0,
+        );
         break;
       case DuberButtonVariant.tertiary:
         backgroundColor = Colors.transparent;
         foregroundColor = isEnabled ? AppColors.ink : AppColors.warmGrey700;
-        borderSide = BorderSide(
-          color: isEnabled ? AppColors.ink : AppColors.warmGrey300,
-          width: 1.5,
+        borderSide = const BorderSide(
+          color: AppColors.warmGrey300,
+          width: 1.0,
         );
         break;
       case DuberButtonVariant.danger:
         backgroundColor =
-            isEnabled ? AppColors.coralRed : AppColors.warmGrey300;
-        foregroundColor = isEnabled ? AppColors.white : AppColors.warmGrey700;
+            isEnabled ? AppColors.coralTint : AppColors.googleGrey100;
+        foregroundColor = isEnabled ? AppColors.coralRed : AppColors.warmGrey700;
+        borderSide = BorderSide(
+          color: isEnabled
+              ? AppColors.coralRed.withValues(alpha: 0.3)
+              : Colors.transparent,
+          width: 1.0,
+        );
         break;
       case DuberButtonVariant.navigational:
         backgroundColor =
-            isEnabled ? AppColors.duberBlue : AppColors.warmGrey300;
+            isEnabled ? AppColors.googleTeal : AppColors.googleGrey100;
         foregroundColor = isEnabled ? AppColors.white : AppColors.warmGrey700;
         break;
     }
@@ -144,14 +155,15 @@ class DuberButton extends StatelessWidget {
           child: Material(
             color: backgroundColor,
             shape: RoundedRectangleBorder(
-              borderRadius: DuberRadii.borderMd,
+              borderRadius: DuberRadii.borderPill,
               side: borderSide,
             ),
             clipBehavior: Clip.antiAlias,
-            elevation: 0,
+            elevation: variant == DuberButtonVariant.primary ? 1 : 0,
+            shadowColor: const Color(0x26000000),
             child: InkWell(
               onTap: isEnabled ? onPressed : null,
-              borderRadius: DuberRadii.borderMd,
+              borderRadius: DuberRadii.borderPill,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(

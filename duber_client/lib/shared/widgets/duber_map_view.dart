@@ -8,7 +8,10 @@ import 'package:duber_client/core/theme/duber_shadows.dart';
 import 'package:flutter/material.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
-const String _mapboxAccessToken = String.fromEnvironment('MAPBOX_ACCESS_TOKEN');
+const String _mapboxAccessToken = String.fromEnvironment(
+  'MAPBOX_ACCESS_TOKEN',
+  defaultValue: 'pk.eyJ1IjoiamVmZmVyeXF1YW5zYWgiLCJhIjoiY212Y204ZGJiMGJsNzQ4czZ1emxmbHlnaCJ9.r5hiS8Do_gzG4-PeYNrvRw',
+);
 
 class DuberMapView extends StatefulWidget {
   const DuberMapView({
@@ -258,7 +261,7 @@ class _DuberMapViewState extends State<DuberMapView> {
         // ─── Floating Route Info Chip (When route active) ─────────────────
         if (widget.showRoute)
           Positioned(
-            top: 76,
+            top: MediaQuery.of(context).padding.top + 58,
             left: 16,
             right: 16,
             child: Center(
@@ -268,10 +271,10 @@ class _DuberMapViewState extends State<DuberMapView> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
-                    color: AppColors.white.withValues(alpha: 0.94),
+                    color: AppColors.white,
                     borderRadius: DuberRadii.borderPill,
                     border: Border.all(
-                      color: AppColors.warmGrey300.withValues(alpha: 0.8),
+                      color: AppColors.warmGrey300,
                       width: 1,
                     ),
                     boxShadow: DuberShadows.elevation2,
@@ -284,8 +287,8 @@ class _DuberMapViewState extends State<DuberMapView> {
                         height: 8,
                         decoration: BoxDecoration(
                           color: widget.isInTrip
-                              ? AppColors.mintGreen
-                              : AppColors.marigoldYellow,
+                              ? AppColors.googleGreen
+                              : AppColors.googleYellow,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -306,7 +309,7 @@ class _DuberMapViewState extends State<DuberMapView> {
                       const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 2),
+                            horizontal: 8, vertical: 3),
                         decoration: const BoxDecoration(
                           color: AppColors.blueTint,
                           borderRadius: DuberRadii.borderPill,
@@ -315,7 +318,7 @@ class _DuberMapViewState extends State<DuberMapView> {
                           '7 min • 2.4 km',
                           style: AppTextStyles.micro.copyWith(
                             color: AppColors.duberBlue,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -331,12 +334,12 @@ class _DuberMapViewState extends State<DuberMapView> {
           left: 16,
           bottom: widget.showRoute ? 180 : 120,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: AppColors.white.withValues(alpha: 0.92),
+              color: AppColors.white,
               borderRadius: DuberRadii.borderPill,
               border: Border.all(
-                color: AppColors.warmGrey300.withValues(alpha: 0.8),
+                color: AppColors.warmGrey300,
                 width: 1,
               ),
               boxShadow: DuberShadows.elevation1,
@@ -356,10 +359,11 @@ class _DuberMapViewState extends State<DuberMapView> {
           ),
         ),
 
-        // ─── Floating Map Action Controls ─────────────────────────────────
+        // ─── Floating Map Action Controls (Google Maps Circular FABs) ─────
         Positioned(
           right: 18,
-          top: 130,
+          top: MediaQuery.of(context).padding.top +
+              (widget.showRoute ? 116 : 70),
           child: TweenAnimationBuilder<double>(
             tween: Tween(begin: 0.85, end: 1),
             duration: const Duration(milliseconds: 250),
@@ -403,7 +407,7 @@ class _MapControl extends StatefulWidget {
     required this.icon,
     required this.label,
     required this.onTap,
-    this.color = AppColors.ink,
+    this.color = AppColors.warmGrey700,
   });
 
   final IconData icon;
@@ -431,9 +435,13 @@ class _MapControlState extends State<_MapControl> {
           curve: Curves.easeOut,
           child: Material(
             color: AppColors.white,
-            borderRadius: BorderRadius.circular(14),
+            shape: const CircleBorder(
+              side: BorderSide(color: AppColors.warmGrey300, width: 1),
+            ),
             elevation: 2,
+            shadowColor: const Color(0x26000000),
             child: InkWell(
+              customBorder: const CircleBorder(),
               onTap: () {
                 setState(() => _pressed = true);
                 Future<void>.delayed(const Duration(milliseconds: 130), () {
@@ -441,11 +449,10 @@ class _MapControlState extends State<_MapControl> {
                 });
                 widget.onTap();
               },
-              borderRadius: BorderRadius.circular(14),
               child: SizedBox(
-                width: 48,
-                height: 48,
-                child: Icon(widget.icon, color: widget.color),
+                width: 44,
+                height: 44,
+                child: Icon(widget.icon, size: 22, color: widget.color),
               ),
             ),
           ),

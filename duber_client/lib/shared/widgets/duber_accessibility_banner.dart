@@ -27,70 +27,80 @@ class DuberAccessibilityBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       label: 'Accessibility notice: $title. ${subtitle ?? ""}',
-      child: Material(
-        color: AppColors.marigoldYellow,
-        borderRadius: DuberRadii.borderMd,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: DuberRadii.borderMd,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: compact ? 10 : 12,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  width: compact ? 32 : 36,
-                  height: compact ? 32 : 36,
-                  decoration: const BoxDecoration(
-                    color: AppColors.ink,
-                    shape: BoxShape.circle,
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.yellowTint,
+          borderRadius: DuberRadii.borderCard,
+          border: Border.all(
+            color: AppColors.marigoldYellow.withValues(alpha: 0.4),
+            width: 1,
+          ),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: DuberRadii.borderCard,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: DuberRadii.borderCard,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: compact ? 10 : 12,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: compact ? 32 : 36,
+                    height: compact ? 32 : 36,
+                    decoration: BoxDecoration(
+                      color: AppColors.marigoldYellow.withValues(alpha: 0.25),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.accessibility_new_rounded,
+                      color: Color(0xFFB06000),
+                      size: 20,
+                    ),
                   ),
-                  child: const Icon(
-                    Icons.accessibility_new_rounded,
-                    color: AppColors.marigoldYellow,
-                    size: 20,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        title,
-                        style: AppTextStyles.bodyLarge.copyWith(
-                          color: AppColors.ink,
-                          fontWeight: FontWeight.w700,
-                          fontSize: compact ? 14 : 15,
-                        ),
-                      ),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 2),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
                         Text(
-                          subtitle!,
-                          style: AppTextStyles.caption.copyWith(
-                            color: AppColors.ink.withValues(alpha: 0.85),
-                            fontWeight: FontWeight.w500,
-                            fontSize: compact ? 11 : 12,
+                          title,
+                          style: AppTextStyles.bodyLarge.copyWith(
+                            color: const Color(0xFFB06000),
+                            fontWeight: FontWeight.w700,
+                            fontSize: compact ? 13 : 14,
                           ),
                         ),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            subtitle!,
+                            style: AppTextStyles.caption.copyWith(
+                              color: AppColors.warmGrey700,
+                              fontWeight: FontWeight.w500,
+                              fontSize: compact ? 11 : 12,
+                            ),
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
-                if (showTrailingArrow) ...[
-                  const SizedBox(width: 8),
-                  const Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppColors.ink,
-                    size: 20,
-                  ),
+                  if (showTrailingArrow) ...[
+                    const SizedBox(width: 8),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      color: Color(0xFFB06000),
+                      size: 20,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

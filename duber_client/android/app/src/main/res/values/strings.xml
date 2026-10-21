@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Duber</string>
+    <string name="mapbox_access_token">pk.eyJ1IjoiamVmZmVyeXF1YW5zYWgiLCJhIjoiY212Y204ZGJiMGJsNzQ4czZ1emxmbHlnaCJ9.r5hiS8Do_gzG4-PeYNrvRw</string>
+</resources>

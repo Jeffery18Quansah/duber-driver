@@ -436,8 +436,9 @@ class _InTripCard extends ConsumerWidget {
                         'Slide to complete trip and return to available rides',
                     onSlideComplete: () =>
                         ref.read(activeTripProvider.notifier).completeTrip(),
-                    sliderColor: AppColors.limeGreen,
-                    thumbColor: AppColors.ink,
+                    sliderColor: AppColors.googleGreen,
+                    thumbColor: AppColors.white,
+                    textColor: AppColors.white,
                     enabled: !isSubmitting,
                   ),
                 ),

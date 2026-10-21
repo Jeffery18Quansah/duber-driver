@@ -11,7 +11,7 @@ class DuberShadows {
 
   static const List<BoxShadow> elevation1 = [
     BoxShadow(
-      color: Color(0x080F172A),
+      color: Color(0x1A000000),
       blurRadius: 4,
       offset: Offset(0, 1),
     ),
@@ -19,25 +19,25 @@ class DuberShadows {
 
   static const List<BoxShadow> elevation2 = [
     BoxShadow(
-      color: Color(0x0D0F172A),
-      blurRadius: 10,
-      offset: Offset(0, 3),
+      color: Color(0x24000000),
+      blurRadius: 8,
+      offset: Offset(0, 2),
     ),
   ];
 
   static const List<BoxShadow> elevation4 = [
     BoxShadow(
-      color: Color(0x120F172A),
-      blurRadius: 18,
-      offset: Offset(0, 6),
+      color: Color(0x2E000000),
+      blurRadius: 16,
+      offset: Offset(0, 4),
     ),
   ];
 
   static const List<BoxShadow> sheet = [
     BoxShadow(
-      color: Color(0x140F172A),
+      color: Color(0x1F000000),
       blurRadius: 16,
-      offset: Offset(0, -4),
+      offset: Offset(0, -2),
     ),
   ];
 }

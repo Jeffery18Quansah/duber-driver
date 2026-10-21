@@ -35,23 +35,17 @@ class DuberStatusChip extends StatelessWidget {
     Color bgColor;
     Color textColor;
     Color borderColor;
-    Widget leading;
+    Widget? leading;
     String text;
 
     switch (type) {
       case DuberChipType.online:
-        bgColor = AppColors.limeTint;
-        textColor = AppColors.ink;
-        borderColor = AppColors.limeGreen.withValues(alpha: 0.5);
+        const onlineGreen = AppColors.googleGreen;
+        bgColor = AppColors.white;
+        textColor = onlineGreen;
+        borderColor = onlineGreen;
         text = label ?? 'Online';
-        leading = Container(
-          width: 8,
-          height: 8,
-          decoration: const BoxDecoration(
-            color: AppColors.limeGreen,
-            shape: BoxShape.circle,
-          ),
-        );
+        leading = null;
         break;
       case DuberChipType.offline:
         bgColor = AppColors.white;
@@ -68,42 +62,44 @@ class DuberStatusChip extends StatelessWidget {
         );
         break;
       case DuberChipType.accessibility:
-        bgColor = AppColors.marigoldYellow;
-        textColor = AppColors.ink;
-        borderColor = Colors.transparent;
+        bgColor = AppColors.yellowTint;
+        textColor = const Color(0xFFB06000);
+        borderColor = AppColors.marigoldYellow.withValues(alpha: 0.5);
         text = label ?? 'Accessibility';
         leading = const Icon(
           Icons.accessibility_new_rounded,
           size: 14,
-          color: AppColors.ink,
+          color: Color(0xFFB06000),
         );
         break;
       case DuberChipType.verified:
-        bgColor = AppColors.lavender;
-        textColor = AppColors.ink;
-        borderColor = Colors.transparent;
+        bgColor = AppColors.blueTint;
+        textColor = AppColors.duberBlue;
+        borderColor = AppColors.duberBlue.withValues(alpha: 0.4);
         text = label ?? 'Verified';
         leading = const Icon(
           Icons.verified_rounded,
           size: 14,
-          color: AppColors.ink,
+          color: AppColors.duberBlue,
         );
         break;
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: DuberRadii.borderPill,
-        border: Border.all(color: borderColor, width: 1),
+        border: Border.all(color: borderColor, width: 1.2),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          leading,
-          const SizedBox(width: 6),
+          if (leading != null) ...[
+            leading,
+            const SizedBox(width: 6),
+          ],
           Text(
             text,
             style: AppTextStyles.caption.copyWith(

@@ -375,7 +375,7 @@ class _IncomingOfferSheetState extends ConsumerState<IncomingOfferSheet> {
                                       width: 10,
                                       height: 10,
                                       decoration: const BoxDecoration(
-                                        color: AppColors.duberBlue,
+                                        color: AppColors.googleRed,
                                         shape: BoxShape.circle,
                                       ),
                                     ),

@@ -55,8 +55,8 @@ class ArrivalHandshakeCard extends StatelessWidget {
           const SizedBox(height: 10),
           Center(
             child: Container(
-              width: 44,
-              height: 5,
+              width: 36,
+              height: 4,
               decoration: const BoxDecoration(
                 color: AppColors.warmGrey300,
                 borderRadius: DuberRadii.borderPill,
@@ -311,8 +311,9 @@ class ArrivalHandshakeCard extends StatelessWidget {
                     DuberSlideAction(
                       label: 'SLIDE TO START TRIP',
                       onSlideComplete: onStartTrip,
-                      sliderColor: AppColors.limeGreen,
-                      thumbColor: AppColors.ink,
+                      sliderColor: AppColors.googleGreen,
+                      thumbColor: AppColors.white,
+                      textColor: AppColors.white,
                       enabled: !isSubmitting,
                     )
                   else

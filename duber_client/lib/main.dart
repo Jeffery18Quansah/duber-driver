@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
-const String _mapboxAccessToken = String.fromEnvironment('MAPBOX_ACCESS_TOKEN');
+const String _mapboxAccessToken = String.fromEnvironment(
+  'MAPBOX_ACCESS_TOKEN',
+  defaultValue: 'pk.eyJ1IjoiamVmZmVyeXF1YW5zYWgiLCJhIjoiY212Y204ZGJiMGJsNzQ4czZ1emxmbHlnaCJ9.r5hiS8Do_gzG4-PeYNrvRw',
+);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

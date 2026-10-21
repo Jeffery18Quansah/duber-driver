@@ -1,5 +1,3 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:duber_client/core/constants/app_colors.dart';
 import 'package:duber_client/core/constants/app_assets.dart';
 import 'package:duber_client/core/theme/duber_radii.dart';
@@ -200,33 +198,15 @@ class _FloatingTopControls extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // ─── Floating Duber Branded Logo Badge ─────────────────────
-              ClipRRect(
-                borderRadius: DuberRadii.borderPill,
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.white.withValues(alpha: 0.92),
-                      borderRadius: DuberRadii.borderPill,
-                      border: Border.all(
-                        color: AppColors.warmGrey300.withValues(alpha: 0.8),
-                        width: 1,
-                      ),
-                      boxShadow: DuberShadows.elevation2,
-                    ),
-                    child: Image.asset(
-                      AppAssets.duberLogo,
-                      width: compact ? 86 : 104,
-                      height: compact ? 30 : 36,
-                      fit: BoxFit.contain,
-                      semanticLabel: 'Duber logo',
-                    ),
-                  ),
+              // ─── Duber Branded Logo (Transparent, no white background or borders) ──
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                child: Image.asset(
+                  AppAssets.duberLogo,
+                  width: compact ? 92 : 110,
+                  height: compact ? 34 : 40,
+                  fit: BoxFit.contain,
+                  semanticLabel: 'Duber logo',
                 ),
               ),
 
@@ -282,15 +262,15 @@ class _AvailabilityCta extends StatelessWidget {
                   thumbColor: AppColors.white,
                   textColor: AppColors.white,
                   thumbIcon: Icons.power_settings_new_rounded,
-                  height: 54,
+                  height: 52,
                   onSlideComplete: onToggleAvailability,
                 )
               : DuberSlideAction(
                   label: 'Go Online',
-                  sliderColor: AppColors.limeGreen,
-                  thumbColor: AppColors.ink,
-                  textColor: AppColors.ink,
-                  height: 54,
+                  sliderColor: AppColors.duberBlue,
+                  thumbColor: AppColors.white,
+                  textColor: AppColors.white,
+                  height: 52,
                   onSlideComplete: onToggleAvailability,
                 ),
     );

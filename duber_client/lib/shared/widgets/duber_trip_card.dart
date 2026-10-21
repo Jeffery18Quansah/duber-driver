@@ -172,7 +172,7 @@ class DuberTripCard extends StatelessWidget {
                       color: AppColors.yellowTint,
                       borderRadius: DuberRadii.borderMd,
                       border: Border.all(
-                        color: AppColors.marigoldYellow,
+                        color: AppColors.marigoldYellow.withValues(alpha: 0.4),
                         width: 1,
                       ),
                     ),
@@ -180,13 +180,13 @@ class DuberTripCard extends StatelessWidget {
                       children: [
                         Container(
                           padding: const EdgeInsets.all(5),
-                          decoration: const BoxDecoration(
-                            color: AppColors.marigoldYellow,
+                          decoration: BoxDecoration(
+                            color: AppColors.marigoldYellow.withValues(alpha: 0.25),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
                             Icons.accessibility_new_rounded,
-                            color: AppColors.ink,
+                            color: Color(0xFFB06000),
                             size: 16,
                           ),
                         ),
@@ -198,7 +198,7 @@ class DuberTripCard extends StatelessWidget {
                               Text(
                                 'Passenger is visually impaired',
                                 style: AppTextStyles.caption.copyWith(
-                                  color: AppColors.ink,
+                                  color: const Color(0xFFB06000),
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -206,7 +206,7 @@ class DuberTripCard extends StatelessWidget {
                                 landmarkNotes ??
                                     'Please follow the audio handshake.',
                                 style: AppTextStyles.micro.copyWith(
-                                  color: AppColors.ink.withValues(alpha: 0.75),
+                                  color: AppColors.warmGrey700,
                                   fontWeight: FontWeight.w500,
                                 ),
                                 maxLines: 2,
